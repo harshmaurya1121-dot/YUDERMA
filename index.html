@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Yuderma Laboratories · Doctor Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sky:    #d6eeff;
+  --sky2:   #b8e0ff;
+  --pink:   #ffe0f0;
+  --pink2:  #ffc8e4;
+  --mint:   #d4f5e9;
+  --mint2:  #a8ecd4;
+  --lav:    #ede0ff;
+  --lav2:   #d4b8ff;
+  --peach:  #ffe8d6;
+  --peach2: #ffd0b0;
+  --white:  #ffffff;
+  --text:   #2d2d4e;
+  --muted:  #8888aa;
+  --canvas: #f8fbff;
+  --line:   #e0eaf8;
+  --shadow: 0 24px 64px rgba(100,120,200,0.13);
+  --r: 28px;
+}
+
+html, body {
+  height: 100%;
+  background: #eef4ff;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BACKGROUND ── */
+body {
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%,   #d6eeff 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 100% 0%,  #ffe0f0 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 50% 100%, #d4f5e9 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%,#ede0ff 0%, transparent 55%),
+    #f4f8ff;
+  min-height: 100vh;
+}
+
+/* floating blobs */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  animation: blobFloat 9s ease-in-out infinite alternate;
+}
+.blob1 { width:340px; height:340px; background:#b8e0ff; top:-80px; left:-80px; animation-delay:0s; }
+.blob2 { width:280px; height:280px; background:#ffc8e4; top:-40px; right:-60px; animation-delay:2s; }
+.blob3 { width:260px; height:260px; background:#a8ecd4; bottom:-60px; left:-40px; animation-delay:4s; }
+.blob4 { width:300px; height:300px; background:#d4b8ff; bottom:-80px; right:-60px; animation-delay:1.5s; }
+
+@keyframes blobFloat {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(20px,20px) scale(1.08); }
+}
+
+/* ── LAYOUT ── */
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 40px;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  animation: floatIn 0.8s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 50px;
+  padding: 10px 22px 10px 14px;
+  box-shadow: 0 8px 28px rgba(100,140,255,0.14), 0 2px 8px rgba(100,140,255,0.08);
+  margin-bottom: 14px;
+}
+
+.logo-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b8e0ff 0%, #d4b8ff 50%, #ffc8e4 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(140,100,255,0.2);
+}
+
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.brand-name span {
+  background: linear-gradient(135deg, #6ab0ff, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-tagline {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* ── MAIN CARD ── */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 36px;
+  box-shadow: var(--shadow), 0 0 0 1.5px rgba(255,255,255,0.9) inset;
+  overflow: hidden;
+  animation: floatIn 0.8s 0.1s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── CARD TOP BANNER ── */
+.card-banner {
+  padding: 28px 32px 24px;
+  background: linear-gradient(135deg, #dbeeff 0%, #f5e0ff 50%, #ffe0f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+}
+.card-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -20px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+}
+
+.banner-emoji {
+  font-size: 36px;
+  margin-bottom: 6px;
+  display: block;
+  animation: wave 2s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,100% { transform: rotate(0deg); }
+  25%      { transform: rotate(14deg); }
+  75%      { transform: rotate(-8deg); }
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.card-sub {
+  font-size: 14px;
+  color: #6678aa;
+  font-weight: 600;
+}
+
+/* progress pills */
+.progress-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.55);
+  color: #9999bb;
+  border: 2px solid transparent;
+  transition: all 0.35s;
+}
+.pill.active {
+  background: white;
+  color: var(--text);
+  border-color: rgba(140,100,255,0.25);
+  box-shadow: 0 4px 14px rgba(140,100,255,0.12);
+}
+.pill.done {
+  background: #d4f5e9;
+  color: #2d8a6a;
+  border-color: #a8ecd4;
+}
+
+/* ── CARD BODY ── */
+.card-body {
+  padding: 28px 28px 26px;
+}
+
+/* ── FIELD BLOCKS ── */
+.field-block {
+  margin-bottom: 22px;
+  animation: floatIn 0.6s ease both;
+}
+.field-block:nth-child(1) { animation-delay: 0.15s; }
+.field-block:nth-child(2) { animation-delay: 0.25s; }
+.field-block:nth-child(3) { animation-delay: 0.35s; }
+
+.field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.field-icon {
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.icon-name  { background: var(--sky); }
+.icon-phone { background: var(--mint); }
+.icon-area  { background: var(--lav); }
+
+.toggle-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9090cc;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1.5px dashed #c0c0e8;
+  padding-bottom: 1px;
+  transition: color 0.2s;
+  user-select: none;
+}
+.toggle-link:hover { color: #6060cc; }
+
+/* ── CANVAS AREA ── */
+.canvas-card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 2.5px solid var(--line);
+  background: var(--canvas);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  cursor: crosshair;
+}
+.canvas-card.active  { border-color: #a8d4ff; box-shadow: 0 0 0 5px rgba(168,212,255,0.2); }
+.canvas-card.filled  { border-color: #a8ecd4; }
+.canvas-card.name-f  { border-color: #a8d4ff; }
+.canvas-card.phone-f { border-color: #a8ecd4; }
+.canvas-card.area-f  { border-color: #d4b8ff; }
+
+/* ruled lines inside canvas */
+.canvas-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 29px,
+    rgba(180,200,240,0.22) 30px
+  );
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+.canvas-placeholder {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #c8d4e8;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.clear-fab {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: white;
+  border: none;
+  border-radius: 50px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  color: #cc8899;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  display: none;
+  transition: all 0.2s;
+}
+.canvas-card.filled .clear-fab { display: block; }
+.clear-fab:hover { background: #ffe0f0; }
+
+/* ── TYPED INPUT ── */
+.typed-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2.5px solid var(--line);
+  border-radius: 18px;
+  font-size: 17px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  background: var(--canvas);
+  color: var(--text);
+  outline: none;
+  display: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.typed-input.show { display: block; }
+.typed-input:focus {
+  border-color: #a8d4ff;
+  box-shadow: 0 0 0 5px rgba(168,212,255,0.18);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 22px;
+}
+.divider-line { flex:1; height:1.5px; background: linear-gradient(90deg, transparent, #e0eaf8, transparent); }
+.divider-dot  { width:6px; height:6px; border-radius:50%; background:#d4b8ff; }
+
+/* ── SUBMIT BUTTON ── */
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 22px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7ec8ff 0%, #b084ff 50%, #ff8ec8 100%);
+  color: white;
+  box-shadow: 0 8px 28px rgba(140,100,255,0.35), 0 2px 8px rgba(140,100,255,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-shadow: 0 1px 4px rgba(80,40,120,0.2);
+}
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+.submit-btn:hover  { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(140,100,255,0.4); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.spinner {
+  display: none;
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto;
+}
+.submit-btn.loading .spinner  { display: inline-block; }
+.submit-btn.loading .btn-text { display: none; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #aab4cc;
+  font-weight: 600;
+  animation: floatIn 0.8s 0.3s ease both;
+}
+.footer span { color: #c8b0ff; }
+
+/* ── COUNTER BADGE ── */
+.counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(100,140,255,0.1);
+  margin-bottom: 20px;
+  animation: floatIn 0.8s 0.05s ease both;
+}
+.counter-badge .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7ec8ff, #b084ff);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity:1; }
+  50%      { transform: scale(1.4); opacity:0.7; }
+}
+
+/* ── SUCCESS SCREEN ── */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(200,210,240,0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px;
+}
+.success-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+
+.success-card {
+  background: white;
+  border-radius: 40px;
+  padding: 50px 40px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 40px 80px rgba(100,140,255,0.2);
+  animation: popBounce 0.6s 0.1s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.success-emoji {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+  animation: popBounce 0.6s 0.3s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.success-sub {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.next-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7ec8ff, #b084ff, #ff8ec8);
+  color: white;
+  box-shadow: 0 8px 24px rgba(140,100,255,0.3);
+  transition: transform 0.2s;
+  text-shadow: 0 1px 3px rgba(80,40,120,0.2);
+}
+.next-btn:hover { transform: translateY(-2px); }
+
+/* ── CONFETTI ── */
+.confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 199;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes floatIn {
+  from { opacity:0; transform: translateY(22px) scale(0.97); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes popBounce {
+  from { opacity:0; transform: scale(0.5); }
+  to   { opacity:1; transform: scale(1); }
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .card-body { padding: 20px 18px 20px; }
+  .card-banner { padding: 22px 20px 18px; }
+  .card-title { font-size: 22px; }
+  .brand-name { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="blob blob4"></div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-badge">
+      <div class="logo-circle">🧬</div>
+      <div class="brand-name"><span>Yuderma</span> Laboratories</div>
+    </div>
+    <div class="header-tagline">Medical Conference · Doctor Registration</div>
+  </div>
+
+  <!-- LIVE COUNTER -->
+  <div class="counter-badge">
+    <div class="dot"></div>
+    <span id="counterText">0 doctors registered today</span>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- BANNER -->
+    <div class="card-banner">
+      <span class="banner-emoji">👋</span>
+      <div class="card-title">Hello, Doctor!</div>
+      <div class="card-sub">Please write your details below using your finger or stylus</div>
+      <div class="progress-row">
+        <div class="pill active" id="pill1">✍️ Name</div>
+        <div class="pill" id="pill2">📱 Phone</div>
+        <div class="pill" id="pill3">📍 Practice</div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="card-body">
+
+      <!-- NAME -->
+      <div class="field-block">
+        <div class="field-header">
+          <div class="field-label">
+            <div class="field-icon icon-name">✍️</div>
+            Full Name
+          </div>
+          <span class="toggle-link" onclick="toggleMode('name')">⌨️ Type instead</span>
+        </div>
+        <div class="canvas-card" id="wrap-name">
+          <div class="canvas-lines"></div>
+          <canvas id="canvas-name" height="100"></canvas>
+          <div class="canvas-placeholder">Write your full name here…</div>
+          <button class="clear-fab" onclick="clearCanvas('name')">✕ Clear</button>
+        </div>
+        <input type="text" class="typed-input" id="typed-name" placeholder="Dr. Your Full Name" oninput="onTyped('name')">
+      </div>
+
+      <!-- PHONE -->
+      <div class="field-block">
+        <div class="field-header">
+          <div class="field-label">
+            <div class="field-icon icon-phone">📱</div>
+            Phone Number
+          </div>
+          <span class="toggle-link" onclick="toggleMode('phone')">⌨️ Type instead</span>
+        </div>
+        <div class="canvas-card" id="wrap-phone">
+          <div class="canvas-lines"></div>
+          <canvas id="canvas-phone" height="100"></canvas>
+          <div class="canvas-placeholder">Write your phone number here…</div>
+          <button class="clear-fab" onclick="clearCanvas('phone')">✕ Clear</button>
+        </div>
+        <input type="tel" class="typed-input" id="typed-phone" placeholder="+91 98765 43210" oninput="onTyped('phone')">
+      </div>
+
+      <!-- AREA -->
+      <div class="field-block">
+        <div class="field-header">
+          <div class="field-label">
+            <div class="field-icon" style="background:var(--lav)">📍</div>
+            Practice Area & Location
+          </div>
+          <span class="toggle-link" onclick="toggleMode('area')">⌨️ Type instead</span>
+        </div>
+        <div class="canvas-card" id="wrap-area">
+          <div class="canvas-lines"></div>
+          <canvas id="canvas-area" height="100"></canvas>
+          <div class="canvas-placeholder">e.g. Dermatology · Mumbai</div>
+          <button class="clear-fab" onclick="clearCanvas('area')">✕ Clear</button>
+        </div>
+        <input type="text" class="typed-input" id="typed-area" placeholder="Specialty · City / Area" oninput="onTyped('area')">
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-dot"></div>
+        <div class="divider-line"></div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+        <div class="spinner"></div>
+        <span class="btn-text">🎉 &nbsp; Submit My Registration</span>
+      </button>
+
+    </div><!-- /card-body -->
+  </div><!-- /card -->
+
+  <div class="footer">
+    🔒 Your data is saved securely &nbsp;·&nbsp; <span>Yuderma Laboratories</span> Conference System
+  </div>
+
+</div><!-- /app -->
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="confetti-wrap" id="confettiWrap"></div>
+  <div class="success-card">
+    <span class="success-emoji">🎊</span>
+    <div class="success-title">Registered!</div>
+    <div class="success-sub">
+      Thank you, Doctor!<br>
+      Your details have been saved to our records.<br>
+      We're glad you're here today.
+    </div>
+    <button class="next-btn" onclick="resetForm()">Next Doctor →</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  PASTE YOUR GOOGLE APPS SCRIPT URL BELOW
+// ═══════════════════════════════════════════════
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzuSArZH9FDmHpP5oWqmOv7VbplFERHPOv83kqrd1UF5rGmkaKiSFhV7PbJuJhMgnA/exec";
+
+// ─── State ───────────────────────────────────────
+const fields = ['name', 'phone', 'area'];
+const ctx = {}, canv = {}, drawn = {}, typed = {}, mode = {};
+let totalCount = parseInt(localStorage.getItem('yd_count') || '0');
+
+updateCounter();
+
+// ─── Canvas Init ─────────────────────────────────
+fields.forEach(id => {
+  const canvas = document.getElementById('canvas-' + id);
+  const wrap   = document.getElementById('wrap-' + id);
+  const c      = canvas.getContext('2d');
+
+  canv[id] = canvas;
+  ctx[id]  = c;
+  drawn[id] = false;
+  typed[id] = false;
+  mode[id]  = 'draw';
+
+  function resize() {
+    const w = wrap.clientWidth;
+    const snap = c.getImageData(0, 0, canvas.width, canvas.height);
+    canvas.width  = w;
+    canvas.height = 100;
+    styleCtx(c);
+    try { c.putImageData(snap, 0, 0); } catch(e){}
+  }
+
+  styleCtx(c);
+  setTimeout(resize, 10);
+  window.addEventListener('resize', resize);
+
+  // Mouse
+  canvas.addEventListener('mousedown', e => start(id, e.offsetX, e.offsetY));
+  canvas.addEventListener('mousemove', e => { if(drawing[id]) moveDraw(id, e.offsetX, e.offsetY); });
+  canvas.addEventListener('mouseup',   () => stop(id));
+  canvas.addEventListener('mouseleave',() => stop(id));
+
+  // Touch
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    start(id, t.clientX - r.left, t.clientY - r.top);
+  }, { passive:false });
+
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if(!drawing[id]) return;
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    moveDraw(id, t.clientX - r.left, t.clientY - r.top);
+  }, { passive:false });
+
+  canvas.addEventListener('touchend', () => stop(id));
+});
+
+const drawing = {};
+
+function styleCtx(c) {
+  c.strokeStyle = '#2d2d4e';
+  c.lineWidth   = 2.5;
+  c.lineCap     = 'round';
+  c.lineJoin    = 'round';
+}
+
+function start(id, x, y) {
+  drawing[id] = true;
+  ctx[id].beginPath();
+  ctx[id].moveTo(x, y);
+  document.getElementById('wrap-' + id).classList.add('active');
+  document.querySelector('#wrap-' + id + ' .canvas-placeholder').style.opacity = '0';
+}
+
+function moveDraw(id, x, y) {
+  if(!drawing[id]) return;
+  ctx[id].lineTo(x, y);
+  ctx[id].stroke();
+  ctx[id].beginPath();
+  ctx[id].moveTo(x, y);
+
+  if(!drawn[id]) {
+    drawn[id] = true;
+    const wrap = document.getElementById('wrap-' + id);
+    wrap.classList.add('filled');
+    if(id === 'name')  wrap.classList.add('name-f');
+    if(id === 'phone') wrap.classList.add('phone-f');
+    if(id === 'area')  wrap.classList.add('area-f');
+  }
+  refreshPills();
+}
+
+function stop(id) {
+  drawing[id] = false;
+  document.getElementById('wrap-' + id).classList.remove('active');
+}
+
+function clearCanvas(id) {
+  ctx[id].clearRect(0, 0, canv[id].width, canv[id].height);
+  drawn[id] = false;
+  const wrap = document.getElementById('wrap-' + id);
+  wrap.classList.remove('filled','active','name-f','phone-f','area-f');
+  document.querySelector('#wrap-' + id + ' .canvas-placeholder').style.opacity = '1';
+  refreshPills();
+}
+
+function toggleMode(id) {
+  const wrap   = document.getElementById('wrap-' + id);
+  const input  = document.getElementById('typed-' + id);
+  const toggle = wrap.closest('.field-block').querySelector('.toggle-link');
+
+  if(mode[id] === 'draw') {
+    mode[id] = 'type';
+    wrap.style.display  = 'none';
+    input.classList.add('show');
+    input.focus();
+    toggle.textContent = '✍️ Draw instead';
+    drawn[id] = false;
+  } else {
+    mode[id] = 'draw';
+    wrap.style.display = '';
+    input.classList.remove('show');
+    input.value = '';
+    typed[id]   = false;
+    drawn[id]   = false;
+    clearCanvas(id);
+    toggle.textContent = '⌨️ Type instead';
+  }
+  refreshPills();
+}
+
+function onTyped(id) {
+  typed[id] = document.getElementById('typed-' + id).value.trim().length > 0;
+  refreshPills();
+}
+
+function isFieldDone(id) {
+  return mode[id] === 'draw' ? drawn[id] : typed[id];
+}
+
+function refreshPills() {
+  fields.forEach((id, i) => {
+    const pill = document.getElementById('pill' + (i+1));
+    const done = isFieldDone(id);
+    const labels = ['✍️ Name','📱 Phone','📍 Practice'];
+    if(done) {
+      pill.className = 'pill done';
+      pill.textContent = '✅ ' + labels[i].split(' ')[1];
+    } else {
+      const anyAfterDone = fields.slice(0,i).some(f => isFieldDone(f));
+      pill.className = 'pill ' + (anyAfterDone ? 'active' : (i === fields.findIndex(f => !isFieldDone(f)) ? 'active' : ''));
+      pill.textContent = labels[i];
+    }
+  });
+}
+
+// ─── Submit ──────────────────────────────────────
+async function submitForm() {
+  const missing = fields.filter(id => !isFieldDone(id));
+  if(missing.length) {
+    const names = { name:'Full Name', phone:'Phone Number', area:'Practice Area' };
+    alert('Please fill in: ' + missing.map(id => names[id]).join(', '));
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  const payload = {
+    timestamp:   new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' }),
+    name:        mode['name']  === 'type' ? document.getElementById('typed-name').value.trim()  : '[handwritten]',
+    phone:       mode['phone'] === 'type' ? document.getElementById('typed-phone').value.trim() : '[handwritten]',
+    area:        mode['area']  === 'type' ? document.getElementById('typed-area').value.trim()  : '[handwritten]',
+    name_img:    mode['name']  === 'draw' ? canv['name'].toDataURL('image/png')  : null,
+    phone_img:   mode['phone'] === 'draw' ? canv['phone'].toDataURL('image/png') : null,
+    area_img:    mode['area']  === 'draw' ? canv['area'].toDataURL('image/png')  : null,
+    source: 'Yuderma Conference Tablet'
+  };
+
+  try {
+    if(!WEBHOOK_URL || WEBHOOK_URL.includes('YOUR_GOOGLE')) {
+      await new Promise(r => setTimeout(r, 1200)); // demo delay
+    } else {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode:   'no-cors',
+        headers:{ 'Content-Type':'application/json' },
+        body:   JSON.stringify(payload)
+      });
+    }
+
+    totalCount++;
+    localStorage.setItem('yd_count', totalCount);
+    updateCounter();
+    launchConfetti();
+    document.getElementById('successOverlay').classList.add('show');
+
+  } catch(err) {
+    alert('Could not save. Please check internet connection.\n' + err.message);
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+}
+
+function updateCounter() {
+  document.getElementById('counterText').textContent =
+    totalCount === 0 ? 'Be the first to register!' :
+    totalCount === 1 ? '1 doctor registered today' :
+    totalCount + ' doctors registered today';
+}
+
+// ─── Confetti ────────────────────────────────────
+function launchConfetti() {
+  const wrap   = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors = ['#7ec8ff','#ffc8e4','#a8ecd4','#d4b8ff','#ffe8a0','#ff8ec8'];
+  for(let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${6+Math.random()*8}px;
+      height: ${6+Math.random()*8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '3px'};
+      animation-duration: ${1.5 + Math.random()*1.5}s;
+      animation-delay: ${Math.random()*0.5}s;
+    `;
+    wrap.appendChild(p);
+  }
+}
+
+// ─── Reset ───────────────────────────────────────
+function resetForm() {
+  document.getElementById('successOverlay').classList.remove('show');
+  fields.forEach(id => {
+    if(mode[id] === 'type') toggleMode(id);
+    else clearCanvas(id);
+    drawn[id] = false;
+    typed[id] = false;
+  });
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.classList.remove('loading');
+  refreshPills();
+}
+</script>
+
+<!--
+══════════════════════════════════════════════════
+  GOOGLE APPS SCRIPT — paste this at script.google.com
+  (File → New Project → paste → Deploy as Web App)
+══════════════════════════════════════════════════
+
+function doPost(e) {
+  try {
+    var data  = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Timestamp','Name','Phone','Practice Area','Source','Name Handwritten?','Phone Handwritten?','Area Handwritten?']);
+    }
+
+    sheet.appendRow([
+      data.timestamp,
+      data.name,
+      data.phone,
+      data.area,
+      data.source,
+      data.name_img  ? 'YES (image saved)' : 'NO',
+      data.phone_img ? 'YES (image saved)' : 'NO',
+      data.area_img  ? 'YES (image saved)' : 'NO'
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', msg: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+Deploy settings:
+  Execute as  → Me (your Gmail)
+  Who can access → Anyone
+→ Copy Web App URL → paste as WEBHOOK_URL in this HTML file
+══════════════════════════════════════════════════
+-->
+</body>
+</html>
