@@ -271,6 +271,28 @@ html, body { min-height: 100%; font-family: 'Nunito', sans-serif; overflow-x: hi
         <div class="helper" id="helper-area">👆 Type or tap 🎤 to speak your area</div>
       </div>
 
+      <!-- INQUIRY -->
+      <div class="field-block" style="animation-delay:0.5s">
+        <div class="field-label">
+          <div class="field-icon" style="background:linear-gradient(135deg,#ffeedd,#ffccaa)">💬</div>
+          Any Inquiries? <span style="font-size:10px;color:#aabbcc;font-weight:600;letter-spacing:1px;text-transform:none;margin-left:6px;">(Optional)</span>
+        </div>
+        <div class="input-row">
+          <textarea class="big-input area-f" id="inp-inquiry"
+            placeholder="e.g. Sample requests, product queries, anything you want to ask..."
+            autocomplete="off" autocorrect="off"
+            oninput="onInput('inquiry')"
+            rows="3"
+            style="resize:none;font-size:16px;line-height:1.5;padding:16px 22px;border-radius:18px;font-family:Nunito,sans-serif;font-weight:600;"></textarea>
+          <button class="mic-btn" id="mic-inquiry" onclick="startVoice('inquiry')" title="Speak your inquiry">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+        <div class="voice-hint" id="hint-inquiry">🎤 Listening… say your inquiry</div>
+        <div class="helper">👆 Optional — type or speak any inquiry, sample request, or question</div>
+      </div>
+
       <div class="divider">
         <div class="divider-line"></div>
         <div class="divider-gem">💎</div>
@@ -306,6 +328,7 @@ html, body { min-height: 100%; font-family: 'Nunito', sans-serif; overflow-x: hi
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzuSArZH9FDmHpP5oWqmOv7VbplFERHPOv83kqrd1UF5rGmkaKiSFhV7PbJuJhMgnA/exec";
 
 const fields = ['name','phone','area'];
+const optionalFields = ['inquiry'];
 let count = parseInt(localStorage.getItem('yd_v4') || '0');
 let activeRecognition = null;
 updateCounter();
@@ -406,7 +429,8 @@ async function submitForm() {
     name:  document.getElementById('inp-name').value.trim(),
     phone: document.getElementById('inp-phone').value.trim(),
     area:  document.getElementById('inp-area').value.trim(),
-    source:'Yuderma Conference Tablet'
+    source:'Yuderma Conference Tablet',
+    inquiry: document.getElementById('inp-inquiry').value.trim() || 'No inquiry'
   };
 
   try {
@@ -451,6 +475,7 @@ function resetForm() {
     const inp = document.getElementById('inp-' + id);
     inp.value = ''; inp.classList.remove('done-' + id);
   });
+  document.getElementById('inp-inquiry').value = '';
   document.getElementById('submitBtn').disabled = false;
   document.getElementById('submitBtn').classList.remove('loading');
   refreshPills();
